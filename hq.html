@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="./assets-brand/logo-gansu.png">
 <title>GEO OEM · 超级管理员后台</title>
 <style>
 /* ==========================================================================
@@ -1407,16 +1408,27 @@ dd {
 }
 </style>
 <link rel="stylesheet" href="./admin-theme-pro.css">
+<link rel="stylesheet" href="./brand-dual.css">
 </head>
 <body data-role="">
 <div class="layout">
   <aside class="sidebar">
-    <a class="brand" href="#partners"><span class="mark" id="brandMark" aria-hidden="true">G</span><span><b id="brand">GEO 超管后台</b><small>超级管理员后台</small></span></a>
+    <a class="brand co-brand-stack" href="#partners">
+      <span class="mark" id="brandMark" aria-hidden="true">G</span>
+      <div class="co-brand-logos" aria-label="甘溯可信GEO × 360">
+        <img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO">
+        <span class="co-brand-sep" aria-hidden="true"></span>
+        <img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360">
+      </div>
+      <div class="co-brand-meta">
+        <span class="co-brand-meta-text"><b id="brand">GEO 超管后台</b><small>超级管理员后台</small></span>
+      </div>
+    </a>
     <nav id="nav" class="nav" aria-label="主导航"></nav>
     <div class="side-foot"><div><span class="side-avatar" id="accountMark" aria-hidden="true">超</span><span><b id="account"></b><small>已登录</small></span></div></div>
   </aside>
   <div>
-    <header class="topbar"><span class="path"><span class="path-label">超级管理员后台</span><span class="path-sep" aria-hidden="true">›</span><b id="crumb"></b></span><div id="toolbar" class="actions"></div></header>
+    <header class="topbar"><span class="path"><span class="co-brand-topbar-badge" aria-label="甘溯可信GEO × 360"><img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO"><span class="co-brand-sep" aria-hidden="true"></span><img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360"></span><span class="path-label">超级管理员后台</span><span class="path-sep" aria-hidden="true">›</span><b id="crumb"></b></span><div id="toolbar" class="actions"></div></header>
     <main id="main"></main>
   </div>
 </div>

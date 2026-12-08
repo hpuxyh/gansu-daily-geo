@@ -1439,7 +1439,14 @@
 
       <section class="spro-diag-shell">
         <header class="spro-diag-hero">
-          <div class="spro-diag-kicker">${esc(data.brand)} · AI搜索品牌机会洞察</div>
+          <div class="spro-diag-cobrand">
+            <span class="co-brand-pill" aria-label="甘溯可信GEO × 360">
+              <img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO">
+              <span class="co-brand-sep" aria-hidden="true"></span>
+              <img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360">
+            </span>
+            <div class="spro-diag-kicker" style="margin-bottom:0">${esc(data.brand)} · AI搜索品牌机会洞察</div>
+          </div>
           <h2>GEO品牌诊断报告</h2>
           <p>基于真实用户需求场景，识别品牌在主流AI平台中的进入、推荐、舆情与信源表现。</p>
           <div class="spro-diag-meta-box">
