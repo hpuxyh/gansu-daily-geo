@@ -7,10 +7,10 @@
 (function () {
   const isSvcClient = () => (typeof IS_SVC_CLIENT !== 'undefined' && IS_SVC_CLIENT);
   const proTenant = () => (typeof curTenantId === 'function' ? curTenantId() : 'OEM-001');
-  const proBrand = () => (typeof oemBrand !== 'undefined' ? oemBrand : '青屿增长');
+  const proBrand = () => (typeof oemBrand !== 'undefined' ? oemBrand : '溯源可行GEO');
 
-  const KW_META_KEY = 'geo-oem-kw-meta-v4-' + proTenant();
-  const PRO_TASKS_KEY = 'geo-oem-pub-tasks-v2-' + proTenant();
+  const KW_META_KEY = 'gsrb-geo-oem-kw-meta-v4-' + proTenant();
+  const PRO_TASKS_KEY = 'gsrb-geo-oem-pub-tasks-v2-' + proTenant();
 
   function loadJson(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }

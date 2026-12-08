@@ -1,5 +1,5 @@
 function debitOrderSourceWallet(tid, orderId, cost, description, defaults = {}) {
-  const key = 'geo-oem-tool-wallet-v1';
+  const key = 'gsrb-geo-oem-tool-wallet-v1';
   const stored = localStorage.getItem(key);
   const wallets = stored ? JSON.parse(stored) : structuredClone(defaults);
   const wallet = wallets[orderId];

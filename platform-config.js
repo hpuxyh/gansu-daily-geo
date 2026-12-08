@@ -1,8 +1,8 @@
 // 全平台统一配置模块：API 实际价格、SKU 套餐、域名映射、统一 API 调用日志读取（仅超级管理员后台可编辑价格/SKU/域名，全端只读同步）
-const GLOBAL_API_PRICE_KEY = 'geo-oem-global-api-prices-v1';
-const GLOBAL_SKU_CFG_KEY = 'geo-oem-global-sku-v1';
-const GLOBAL_DOMAIN_CFG_KEY = 'geo-oem-domain-cfg-v1';
-const GLOBAL_API_LOG_STORAGE_KEY = 'geo-oem-api-cfg-v5';
+const GLOBAL_API_PRICE_KEY = 'gsrb-geo-oem-global-api-prices-v1';
+const GLOBAL_SKU_CFG_KEY = 'gsrb-geo-oem-global-sku-v1';
+const GLOBAL_DOMAIN_CFG_KEY = 'gsrb-geo-oem-domain-cfg-v1';
+const GLOBAL_API_LOG_STORAGE_KEY = 'gsrb-geo-oem-api-cfg-v5';
 
 const GLOBAL_API_PRICE_ITEMS = Object.freeze([
   { key: 'keywordTool',      apiKey: 'kw_recommend',       authScope: 'sales', salesQuotaKey: 'keywords',  group: '售前规划',       name: '推词 API',           path: '/v1/geo/keywords/recommend',  mode: 'unit',   unit: '次', defaultCents: 500,  desc: '须登录销售账号：扣销售月额度，按次扣代理商余额' },
@@ -70,7 +70,7 @@ const DEFAULT_GLOBAL_SKU_CONFIG = Object.freeze({
 const DEFAULT_GLOBAL_DOMAIN_CFGS = Object.freeze({
   'OEM-001': {
     source: '代理商自有',
-    domain: 'geo.qingyugrowth.com',
+    domain: 'geo.gansudaily-360.cn',
     status: '已部署生效',
     httpsEnabled: true,
     cnameTarget: 'oem-01.geo-cloud-edge.cn',

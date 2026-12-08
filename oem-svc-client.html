@@ -7,20 +7,20 @@
   var qs = new URLSearchParams(window.location.search);
   var reqTid = qs.get("tenant") || "";
   var fallback = {
-    "OEM-001": { id: "OEM-001", name: "青屿数字科技", brand: "青屿增长", color: "#1664ff" },
+    "OEM-001": { id: "OEM-001", name: "甘肃日报×360", brand: "溯源可行GEO", color: "#1B86B8" },
     "OEM-002": { id: "OEM-002", name: "海港品牌咨询", brand: "海港增长", color: "#0891b2" },
     "OEM-003": { id: "OEM-003", name: "北辰企业服务", brand: "北辰 GEO", color: "#6366f1" }
   };
   var tenant = fallback[reqTid] || null;
   if (!tenant && reqTid) {
     try {
-      var list = JSON.parse(localStorage.getItem("geo-oem-hq-v9") || "[]");
+      var list = JSON.parse(localStorage.getItem("gsrb-geo-oem-hq-v9") || "[]");
       var hit = Array.isArray(list) ? list.find(function (p) { return p && p.id === reqTid; }) : null;
       if (hit) tenant = { id: hit.id, name: hit.name, brand: hit.brand, color: hit.color || "#1664ff" };
     } catch (e) {}
   }
   if (!tenant) {
-    var m = document.cookie.match(/(?:^|; )geo-oem-tenant=([^;]+)/);
+    var m = document.cookie.match(/(?:^|; )gsrb-geo-oem-tenant=([^;]+)/);
     var cTid = m ? decodeURIComponent(m[1]) : "";
     tenant = fallback[cTid] || fallback["OEM-001"];
   }
@@ -36,18 +36,19 @@
     clientLogin: true,
     tenant: tenant
   };
-  document.cookie = "geo-oem-session=" + encodeURIComponent(JSON.stringify(session)) + "; path=/; max-age=43200; SameSite=Lax";
-  document.cookie = "geo-oem-tenant=" + encodeURIComponent(tenant.id) + "; path=/; max-age=2592000; SameSite=Lax";
+  document.cookie = "gsrb-geo-oem-session=" + encodeURIComponent(JSON.stringify(session)) + "; path=/; max-age=43200; SameSite=Lax";
+  document.cookie = "gsrb-geo-oem-tenant=" + encodeURIComponent(tenant.id) + "; path=/; max-age=2592000; SameSite=Lax";
 })();
 </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./assets-brand/logo-gansu.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GEO OEM · 服务版客户端</title>
+    <title>溯源可行GEO · 甘肃日报×360 · 服务版客户端</title>
     <script>window.__OEM_APP__ = "svc-client";</script>
     <script type="module" crossorigin src="./assets-oem/main-visiGGRQ.js"></script>
     <link rel="stylesheet" crossorigin href="./assets-oem/main-DKv24Ssc.css">
     <link rel="stylesheet" href="./brand-dual.css">
+    <link rel="stylesheet" href="./theme-gansu-sky.css">
   </head>
   <body>
     <div id="root"></div>

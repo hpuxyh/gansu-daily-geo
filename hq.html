@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="./assets-brand/logo-gansu.png">
-<title>GEO OEM · 超级管理员后台</title>
+<title>溯源可行GEO · 甘肃日报×360 · 超管后台</title>
 <style>
 /* ==========================================================================
    GEO OEM Enterprise Design System — Unified Admin & Portal Theme
@@ -1409,6 +1409,7 @@ dd {
 </style>
 <link rel="stylesheet" href="./admin-theme-pro.css">
 <link rel="stylesheet" href="./brand-dual.css">
+<link rel="stylesheet" href="./theme-gansu-sky.css">
 </head>
 <body data-role="">
 <div class="layout">
@@ -1421,7 +1422,7 @@ dd {
         <img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360">
       </div>
       <div class="co-brand-meta">
-        <span class="co-brand-meta-text"><b id="brand">GEO 超管后台</b><small>超级管理员后台</small></span>
+        <span class="co-brand-meta-text"><b id="brand">溯源可行GEO</b><small>甘肃日报×360 · 超管后台</small></span>
       </div>
     </a>
     <nav id="nav" class="nav" aria-label="主导航"></nav>
@@ -1505,7 +1506,7 @@ function orderVersion(value) {
 // Shared example data for headquarters, agency and staff previews.
 const tenantFixtures = {
   'OEM-001': {
-    brand:'青屿增长', color:'#2558dc',
+    brand:'溯源可行GEO', color:'#1B86B8',
     people:[
       {name:'陈乔',role:'销售',team:'行业客户组',status:'在职'}, {name:'林佳',role:'销售',team:'渠道客户组',status:'在职'},
       {name:'许澄',role:'优化师',team:'工业制造',status:'在职'}, {name:'周言',role:'优化师',team:'消费与服务',status:'在职'},
@@ -1543,17 +1544,17 @@ const tenantFixtures = {
     ]
   }
 };
-const hqKey = 'geo-oem-hq-v9';
+const hqKey = 'gsrb-geo-oem-hq-v9';
 const modules = ['知识库','企业营销知识库','推词','报价','售前基线测算','诊断报告','生词','生文','图文','生视频','爬虫监测','数据周报'];
 const seed = [
-  {id:'OEM-001',name:'青屿数字科技',brand:'青屿增长',color:'#1664ff',modules:[...modules],prices:{toolMonthly:50000,serviceMonthly:150000,articles:350,keywordTool:500,baseline:1500,presales:2500,crawlCount:200,sourceSpend:120},status:'已开通'},
+  {id:'OEM-001',name:'甘肃日报×360',brand:'溯源可行GEO',color:'#1B86B8',modules:[...modules],prices:{toolMonthly:50000,serviceMonthly:150000,articles:350,keywordTool:500,baseline:1500,presales:2500,crawlCount:200,sourceSpend:120},status:'已开通'},
   {id:'OEM-002',name:'海港品牌咨询',brand:'海港增长',color:'#0891b2',modules:['知识库','企业营销知识库','推词','报价','诊断报告','生词','生文','图文','爬虫监测','数据周报'],prices:{toolMonthly:45000,serviceMonthly:135000,articles:300,keywordTool:450,baseline:1200,presales:2000,crawlCount:180,sourceSpend:115},status:'已开通'},
   {id:'OEM-003',name:'北辰企业服务',brand:'北辰 GEO',color:'#6366f1',modules:[...modules],prices:{toolMonthly:55000,serviceMonthly:165000,articles:400,keywordTool:600,baseline:1800,presales:2800,crawlCount:220,sourceSpend:125},status:'已停用'}
 ];
 function getHqOrders() {
   const allIds = [...new Set([...partners.map(p=>p.id), ...Object.keys(tenantFixtures)])];
   return allIds.flatMap(partner=>{
-    const key = partner==='OEM-001' ? 'geo-oem-partner-v9' : 'geo-oem-partner-v9-'+partner;
+    const key = partner==='OEM-001' ? 'gsrb-geo-oem-partner-v9' : 'gsrb-geo-oem-partner-v9-'+partner;
     const saved = load(key, null);
     const list = saved?.orders || tenantFixtures[partner]?.orders || [];
     return list.map(o=>{
@@ -2026,7 +2027,7 @@ function render() {
   paintNav(groups, page);
   const allNav = groups.flatMap(g => g[1]);
   $('#crumb').textContent = (allNav.find(item => item[0] === page) || allNav[0])[2];
-  $('#brand').textContent = 'GEO 超管后台';
+  $('#brand').textContent = '溯源可行GEO';
   $('#brandMark').textContent = 'G';
   $('#account').textContent = '超级管理员';
   $('#accountMark').textContent = '超';
@@ -2262,10 +2263,10 @@ document.addEventListener('change',event=>{
 // 代理商预存余额与两段式扣费逻辑（CRM 统一充值入账 + 建单基础费 + 额外服务实扣）
 // ============================================================================
 const ACC_KEYS = {
-  balances: 'geo-oem-simple-bal-v3',
-  records:  'geo-oem-simple-rec-v8',
-  mediaCfg: 'geo-oem-simple-media-v2',
-  sellerLim:'geo-oem-simple-seller-v4'
+  balances: 'gsrb-geo-oem-simple-bal-v3',
+  records:  'gsrb-geo-oem-simple-rec-v8',
+  mediaCfg: 'gsrb-geo-oem-simple-media-v2',
+  sellerLim:'gsrb-geo-oem-simple-seller-v4'
 };
 
 const DEFAULT_BALANCES = {
@@ -2402,7 +2403,7 @@ function hqRechargeModal(pid) {
 const BASE_REC_IDS = new Set(DEFAULT_RECORDS.map(r => r.id));
 function orderSourceDebits() {
   const entries = [];
-  const wallets = accLoad('geo-oem-tool-wallet-v1', {});
+  const wallets = accLoad('gsrb-geo-oem-tool-wallet-v1', {});
   for (const [orderId, wallet] of Object.entries(wallets)) {
     for (const record of wallet.logs || []) {
       if (record.type !== '三方信源发稿' || record.amount >= 0 || /^TW-\d{3}$/.test(record.id)) continue;

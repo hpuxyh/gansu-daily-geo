@@ -24,10 +24,10 @@
 
   // ---------- Storage Helpers ----------
   function kwQuotesKey() {
-    return 'geo-oem-spro-quotes-v1-' + portalAccount + tenantSuffix;
+    return 'gsrb-geo-oem-spro-quotes-v1-' + portalAccount + tenantSuffix;
   }
   function baseProKey() {
-    return 'geo-oem-spro-baselines-v1-' + portalAccount + tenantSuffix;
+    return 'gsrb-geo-oem-spro-baselines-v1-' + portalAccount + tenantSuffix;
   }
   function nowFullStr() {
     const d = new Date(), p = n => String(n).padStart(2, '0');

@@ -1,0 +1,353 @@
+/* ==========================================================================
+   甘肃日报 × 360 · 溯源可行GEO · 天青冰蓝渐白主题（复刻参考色 #8CCBE7 -> #F4F4F4）
+   ========================================================================== */
+
+:root {
+  --gs-sky-0: #8CCBE7;
+  --gs-sky-1: #A6D8ED;
+  --gs-sky-2: #B8DEF0;
+  --gs-sky-3: #CCE4F1;
+  --gs-sky-4: #DDEBF1;
+  --gs-sky-5: #F1F2F5;
+  --gs-sky-6: #F4F4F4;
+
+  --gs-accent: #1B86B8;
+  --gs-accent-light: #43AEDB;
+  --gs-accent-deep: #116A95;
+  --gs-ink: #0E344B;
+
+  --tenant-color: #1B86B8 !important;
+  --blue: #1B86B8 !important;
+  --oem-color: #1B86B8 !important;
+  --brand-hover: #116A95 !important;
+  --tint: rgba(27, 134, 184, 0.11) !important;
+  --tint-strong: rgba(27, 134, 184, 0.18) !important;
+  --brand-tint: rgba(27, 134, 184, 0.11) !important;
+  --brand-tint-strong: rgba(27, 134, 184, 0.18) !important;
+  --brand-border: rgba(140, 203, 231, 0.7) !important;
+  --brand-ring: rgba(27, 134, 184, 0.22) !important;
+  --line: rgba(184, 222, 240, 0.72);
+  --line-strong: rgba(140, 203, 231, 0.85);
+}
+
+/* 1. 顶壳导航条（index.html）—— 清透天青渐白风格，替代沉重深黑蓝 */
+.suite-shell {
+  background: linear-gradient(180deg, #8CCBE7 0%, #B8DEF0 32%, #DDEBF1 68%, #F4F4F4 100%) !important;
+}
+.suite-dock {
+  background: linear-gradient(90deg, #67BBE0 0%, #7DC6E6 52%, #8CCBE7 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.58) !important;
+  box-shadow: 0 4px 18px -6px rgba(17, 106, 149, 0.22) !important;
+  color: #0B3650 !important;
+}
+.suite-brand b {
+  color: #0B3650 !important;
+  font-weight: 760 !important;
+  letter-spacing: -0.01em;
+}
+.suite-tabs {
+  background: rgba(255, 255, 255, 0.36) !important;
+  border: 1px solid rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: blur(10px);
+}
+.suite-tab {
+  color: #104666 !important;
+}
+.suite-tab i {
+  background: rgba(14, 52, 75, 0.1) !important;
+  color: #104666 !important;
+}
+.suite-tab:hover {
+  color: #082F47 !important;
+  background: rgba(255, 255, 255, 0.52) !important;
+}
+.suite-tab[aria-selected="true"],
+.suite-tab[data-key="client-tool"][aria-selected="true"] {
+  background: #ffffff !important;
+  color: #116A95 !important;
+  box-shadow: 0 3px 10px rgba(17, 106, 149, 0.18) !important;
+}
+.suite-tab[aria-selected="true"] i,
+.suite-tab[data-key="client-tool"][aria-selected="true"] i {
+  background: #E2F3FB !important;
+  color: #116A95 !important;
+}
+.suite-tenant,
+.suite-open {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  color: #0B3650 !important;
+  font-weight: 600 !important;
+}
+.suite-tenant:hover,
+.suite-open:hover {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
+.suite-tenant option {
+  background: #ffffff !important;
+  color: #0E344B !important;
+}
+.suite-stage,
+.suite-frame {
+  background: linear-gradient(180deg, #8CCBE7 0%, #B8DEF0 26%, #DDEBF1 62%, #F4F4F4 100%) !important;
+}
+
+/* 2. 全站页面主画布（精确复刻参考图 #8CCBE7 -> #F4F4F4 垂直渐变） */
+html:not(.suite-root) body {
+  background-color: #F4F4F4 !important;
+  background-image: linear-gradient(
+    180deg,
+    #8CCBE7 0%,
+    #A6D8ED 16%,
+    #C4E1F0 38%,
+    #DDEBF1 62%,
+    #F1F2F5 84%,
+    #F4F4F4 100%
+  ) !important;
+  background-attachment: fixed !important;
+}
+
+/* 3. 侧栏与顶栏（通透天青冰蓝毛玻璃，与画布浑然一体） */
+.sidebar,
+#sidebar {
+  background: linear-gradient(
+    180deg,
+    rgba(218, 241, 252, 0.84) 0%,
+    rgba(241, 249, 253, 0.9) 34%,
+    rgba(255, 255, 255, 0.94) 100%
+  ) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-right: 1px solid rgba(140, 203, 231, 0.48) !important;
+  box-shadow: 6px 0 28px -12px rgba(17, 106, 149, 0.1) !important;
+}
+.sidebar .brand.co-brand-stack,
+#sidebar .brand.co-brand-stack {
+  border-bottom-color: rgba(140, 203, 231, 0.48) !important;
+}
+.co-brand-logos {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(140, 203, 231, 0.72) !important;
+  box-shadow: 0 4px 14px -6px rgba(17, 106, 149, 0.16) !important;
+}
+.co-brand-meta-text b,
+.co-brand-meta-text strong,
+html[style*="--tenant-color"] .brand b {
+  color: #0E344B !important;
+}
+.co-brand-meta-text small {
+  color: #3D6B85 !important;
+}
+.nav-label,
+#nav .nav-sec-title {
+  color: #54819B !important;
+}
+.nav a:hover,
+.nav button:hover,
+#nav a:hover {
+  background: rgba(140, 203, 231, 0.22) !important;
+  color: #0E344B !important;
+}
+.nav a[aria-current="page"],
+.nav button[aria-current="page"],
+#nav a.active,
+#nav a[aria-current="page"] {
+  background: linear-gradient(135deg, rgba(140, 203, 231, 0.42) 0%, rgba(184, 222, 240, 0.26) 100%) !important;
+  color: #0F6791 !important;
+  border-color: rgba(140, 203, 231, 0.78) !important;
+  box-shadow: 0 4px 14px -6px rgba(27, 134, 184, 0.26) !important;
+}
+#nav a.active svg,
+#nav a[aria-current="page"] svg {
+  color: #0F6791 !important;
+}
+.side-foot > div,
+#sidebar .account,
+#sidebar .oem-advisor-box {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(184, 222, 240, 0.78) !important;
+}
+.side-avatar {
+  background: linear-gradient(135deg, #D5EFFA, #B8DEF0) !important;
+  color: #0F6791 !important;
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-bottom: 1px solid rgba(140, 203, 231, 0.45) !important;
+}
+
+/* 4. 卡片与容器（净白磨砂浮层，透出柔和天青底色） */
+.card,
+.metric,
+.panel,
+.spro-card,
+.spro-table-card,
+.spro-quotabar,
+.balance-bar,
+.simple-wallet-bar,
+.filter-bar {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(184, 222, 240, 0.78) !important;
+  box-shadow: 0 8px 24px -12px rgba(17, 106, 149, 0.12), 0 1px 3px rgba(14, 52, 75, 0.03) !important;
+}
+
+/* 5. 超管 Hero 横幅 */
+.workspace-cover {
+  background:
+    radial-gradient(520px 220px at 94% 12%, rgba(140, 203, 231, 0.42), transparent 64%),
+    radial-gradient(380px 180px at 74% 110%, rgba(184, 222, 240, 0.35), transparent 60%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 246, 253, 0.92) 56%, rgba(198, 231, 246, 0.9) 100%) !important;
+  border: 1px solid rgba(140, 203, 231, 0.78) !important;
+  box-shadow: 0 10px 28px -12px rgba(27, 134, 184, 0.2) !important;
+}
+.cover-label {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(140, 203, 231, 0.85) !important;
+  color: #116A95 !important;
+}
+.cover-label::before {
+  background: #1B86B8 !important;
+}
+
+/* 6. 全局主按钮、选中胶囊与标签（彻底替换原有亮蓝/紫色为清雅天青系） */
+.button.primary,
+button.primary,
+a.button.primary,
+.spro-btn-blue,
+.spro-btn-purple,
+.pro-btn-cyan,
+.det-pill.active,
+.quick-chip.active,
+.cust-quick-btn.active,
+.wallet-tab[aria-selected="true"],
+.ver-tab.active,
+.spro-pill.active,
+.spro-tag-chip.active {
+  background: linear-gradient(135deg, #43AEDB 0%, #1B86B8 100%) !important;
+  border-color: #1B86B8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px -6px rgba(27, 134, 184, 0.45) !important;
+}
+.button.primary:hover,
+button.primary:hover,
+a.button.primary:hover,
+.spro-btn-blue:hover,
+.spro-btn-purple:hover {
+  background: linear-gradient(135deg, #2C9AC9 0%, #116A95 100%) !important;
+  border-color: #116A95 !important;
+}
+.spro-btn-outline:hover,
+.button:not(.primary):hover {
+  border-color: #5CB4DB !important;
+  color: #116A95 !important;
+  background: rgba(235, 247, 253, 0.85) !important;
+}
+
+/* 销售系统消除旧紫色，统一天青色系 */
+.spro-btn-violet {
+  background: linear-gradient(135deg, #43AEDB 0%, #1B86B8 100%) !important;
+  border-color: #1B86B8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px -6px rgba(27, 134, 184, 0.45) !important;
+}
+.spro-btn-violet:hover {
+  background: linear-gradient(135deg, #2C9AC9 0%, #116A95 100%) !important;
+}
+.spro-btn-violet-outline,
+.spro-rival-add-btn,
+.spro-ai-btn,
+.spro-smart-btn {
+  background: linear-gradient(135deg, #E8F6FD, #D6ECF8) !important;
+  border-color: #8CCBE7 !important;
+  color: #116A95 !important;
+}
+.spro-btn-violet-outline:hover,
+.spro-rival-add-btn:hover,
+.spro-ai-btn:hover,
+.spro-smart-btn:hover {
+  background: linear-gradient(135deg, #D6ECF8, #B8DEF0) !important;
+}
+.spro-kw-icon,
+.spro-icon-badge,
+.spro-section-icon {
+  background: linear-gradient(135deg, #E2F3FB, #CCE4F1) !important;
+  color: #116A95 !important;
+}
+.spro-suffix-pill:hover,
+.spro-suffix-chip,
+.spro-chip-btn {
+  border-color: #8CCBE7 !important;
+  color: #116A95 !important;
+  background: rgba(235, 247, 253, 0.8) !important;
+}
+.spro-suffix-pill.active,
+.spro-suffix-chip.active,
+.spro-chip-btn.active {
+  background: linear-gradient(135deg, #E2F3FB, #CCE4F1) !important;
+  color: #0F6791 !important;
+  border-color: #3AA3D1 !important;
+  box-shadow: 0 2px 8px -2px rgba(27, 134, 184, 0.24) !important;
+}
+.spro-act-link,
+.spro-ai-tag {
+  color: #116A95 !important;
+}
+.spro-input:focus,
+.spro-select:focus,
+.spro-textarea:focus {
+  border-color: #3AA3D1 !important;
+  box-shadow: 0 0 0 3px rgba(140, 203, 231, 0.35) !important;
+}
+.spro-quota-fill,
+.bar-fill,
+.progress i {
+  background: linear-gradient(90deg, #5BB5DC, #1B86B8) !important;
+}
+
+/* 7. 销售系统全屏诊断报告封面 & 客户端预览 Hero（由深黑蓝改为清透天青渐变） */
+.spro-diag-hero {
+  background:
+    radial-gradient(ellipse at 85% 22%, rgba(255, 255, 255, 0.34), transparent 52%),
+    radial-gradient(ellipse at 16% 88%, rgba(17, 106, 149, 0.32), transparent 52%),
+    linear-gradient(125deg, #156E99 0%, #379ECA 54%, #8CCBE7 100%) !important;
+  border: 1px solid rgba(140, 203, 231, 0.65) !important;
+}
+.spro-diag-kicker {
+  color: #E6F7FF !important;
+}
+.spro-diag-tab.active {
+  background: linear-gradient(135deg, #43AEDB, #1B86B8) !important;
+  color: #ffffff !important;
+  border-color: #1B86B8 !important;
+}
+.mini-hero {
+  background:
+    radial-gradient(circle at 86% 24%, rgba(255, 255, 255, 0.32), transparent 56%),
+    linear-gradient(120deg, #16729E 0%, #3AA3D1 56%, #8CCBE7 100%) !important;
+}
+.mini-side {
+  background: linear-gradient(180deg, #E2F3FB 0%, #F7FBFE 45%, #FFFFFF 100%) !important;
+}
+
+/* 8. 金额高亮、徽章、链接与输入框焦点统一天青色 */
+.badge.blue,
+.tag.blue,
+.plat-tag,
+.platform-pill {
+  background: rgba(226, 243, 251, 0.85) !important;
+  color: #116A95 !important;
+  border-color: rgba(140, 203, 231, 0.72) !important;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #3AA3D1 !important;
+  box-shadow: 0 0 0 3px rgba(140, 203, 231, 0.38) !important;
+}
+.shell.oem-live-workspace {
+  background: transparent !important;
+}

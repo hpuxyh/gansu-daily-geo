@@ -1,0 +1,77 @@
+/* ==========================================================================
+   甘肃日报 × 360 · 溯源可行GEO · CMS 内嵌工作区天青冰蓝渐白主题
+   ========================================================================== */
+
+:root {
+  --brand: #1B86B8 !important;
+  --brand-cyan: #5AB7DE !important;
+  --oem-workspace-accent: #1B86B8 !important;
+}
+
+html,
+body {
+  background-color: #F4F4F4 !important;
+  background-image: linear-gradient(
+    180deg,
+    #B6DCF0 0%,
+    #D6EAF4 22%,
+    #ECF3F7 48%,
+    #F3F4F6 76%,
+    #F4F4F4 100%
+  ) !important;
+  background-attachment: fixed !important;
+}
+
+#root,
+#root > div,
+.min-h-screen {
+  background-color: transparent !important;
+}
+
+/* 覆写 OEM 壳通过 Portal 注入的顶部 Hero 横幅（由深黑蓝改为清雅天青渐变） */
+#oem-workspace-header .hero.compact {
+  background:
+    radial-gradient(ellipse at 86% 20%, rgba(255, 255, 255, 0.42), transparent 54%),
+    radial-gradient(ellipse at 18% 95%, rgba(17, 106, 149, 0.28), transparent 55%),
+    linear-gradient(118deg, #16719C 0%, #3CA5D3 54%, #8CCBE7 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 12px 28px -10px rgba(27, 134, 184, 0.34), inset 0 1px rgba(255, 255, 255, 0.38) !important;
+}
+#oem-workspace-header .hero.compact::before {
+  opacity: 0.48 !important;
+}
+#oem-workspace-header .hero-copy .eyebrow,
+#oem-workspace-header .hero-copy span {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  color: #ffffff !important;
+}
+#oem-workspace-header .hero-copy h1,
+#oem-workspace-header .hero-copy p {
+  color: #ffffff !important;
+  text-shadow: 0 1px 10px rgba(14, 52, 75, 0.16);
+}
+#oem-workspace-header .oem-workspace-banner {
+  background: rgba(232, 246, 253, 0.88) !important;
+  border-bottom-color: rgba(140, 203, 231, 0.65) !important;
+  color: #0E344B !important;
+}
+
+/* 统一 CMS 内主要紫/蓝 CTA 按钮为天青渐变 */
+button[title="查看诊断报告"],
+button[class*="8377e9"],
+button[class*="from-purple"],
+button[class*="bg-purple"],
+button[class*="bg-violet"],
+button[class*="bg-indigo"],
+button[class*="from-indigo"],
+a[class*="from-purple"],
+[class*="bg-[#7C3AED]"],
+[class*="bg-[#6366F1]"],
+[class*="from-[#7C3AED]"],
+[class*="from-[#6366F1]"] {
+  background: linear-gradient(135deg, #43AEDB 0%, #1B86B8 100%) !important;
+  border-color: #1B86B8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px -6px rgba(27, 134, 184, 0.42) !important;
+}

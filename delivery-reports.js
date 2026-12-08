@@ -3,7 +3,7 @@ function getDeliveryReportFee() {
 }
 
 function deliveryStoreKey() {
-  return 'geo-oem-delivery-v1-' + curTenantId() + '-' + curOrderId();
+  return 'gsrb-geo-oem-delivery-v1-' + curTenantId() + '-' + curOrderId();
 }
 
 function deliveryReports() {
@@ -88,7 +88,7 @@ document.addEventListener('submit', async event => {
     if (existing) return openDeliveryReport(existing);
     const order = accLoad(_partnerStoreKey(curTenantId()), null)?.orders?.find(o => o.id === curOrderId());
     const project = order?.customer || oemParams.get('project') || '当前项目';
-    const spend = (accLoad('geo-oem-tool-wallet-v1', {})[curOrderId()]?.logs || [])
+    const spend = (accLoad('gsrb-geo-oem-tool-wallet-v1', {})[curOrderId()]?.logs || [])
       .filter(l => l.type === '三方信源发稿' && l.amount < 0 && l.time.slice(0,10) >= start && l.time.slice(0,10) <= end)
       .reduce((sum,l) => sum - l.amount, 0);
     const report = { id: crypto.randomUUID(), start, end, delivered: '', body: [

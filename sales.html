@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="./assets-brand/logo-gansu.png">
-<title>GEO OEM · 销售系统</title>
+<title>溯源可行GEO · 甘肃日报×360 · 销售系统</title>
 <style>
 /* ==========================================================================
    GEO OEM Enterprise Design System — Unified Admin & Portal Theme
@@ -2014,6 +2014,7 @@ body[data-role="销售"] {
 <link rel="stylesheet" href="./admin-theme-pro.css">
 <link rel="stylesheet" href="./sales-pro.css">
 <link rel="stylesheet" href="./brand-dual.css">
+<link rel="stylesheet" href="./theme-gansu-sky.css">
 </head>
 <body data-role="销售">
 <div class="layout">
@@ -2026,7 +2027,7 @@ body[data-role="销售"] {
         <img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360">
       </div>
       <div class="co-brand-meta">
-        <span class="co-brand-meta-text"><b id="brand">青屿增长</b><small>销售系统</small></span>
+        <span class="co-brand-meta-text"><b id="brand">溯源可行GEO</b><small>甘肃日报×360 · 销售系统</small></span>
       </div>
     </a>
     <nav id="nav" class="nav" aria-label="主导航"></nav>
@@ -2105,7 +2106,7 @@ function orderVersion(value) {
 // Shared example data for headquarters, agency and staff previews.
 const tenantFixtures = {
   'OEM-001': {
-    brand:'青屿增长', color:'#2558dc',
+    brand:'溯源可行GEO', color:'#1B86B8',
     people:[
       {name:'陈乔',role:'销售',team:'行业客户组',status:'在职'}, {name:'林佳',role:'销售',team:'渠道客户组',status:'在职'},
       {name:'许澄',role:'优化师',team:'工业制造',status:'在职'}, {name:'周言',role:'优化师',team:'消费与服务',status:'在职'},
@@ -2160,7 +2161,7 @@ const tenantId = requestedTenant && /^OEM-\d{3,}$/.test(requestedTenant) ? reque
 const tenantName = !portalRole ? portalParams.get('agency') : '';
 const tenantStatus = !portalRole ? portalParams.get('state') : '';
 const hqPreview = !portalRole && Boolean(tenantName) && portalParams.get('entry')==='hq';
-const storageKey = tenantId==='OEM-001' ? 'geo-oem-partner-v9' : 'geo-oem-partner-v9-'+tenantId;
+const storageKey = tenantId==='OEM-001' ? 'gsrb-geo-oem-partner-v9' : 'gsrb-geo-oem-partner-v9-'+tenantId;
 const initial = tenantFixtures[tenantId] || {brand:tenantName||'代理商',color:'#1664ff',people:[],orders:[]};
 function portalSnapshot() {
   try {
@@ -2174,13 +2175,13 @@ const savedBoot = load(storageKey, null);
 const allInitialSellers = (savedBoot?.people || initial.people).filter(p=>p.role==='销售');
 let portalAccount = portalParams.get('account') || snapshot?.person.name || allInitialSellers[0]?.name || '陈乔';
 const tenantSuffix = tenantId==='OEM-001' ? '' : '-'+tenantId;
-const portalCacheKey = 'geo-oem-account-'+portalRole+'-'+portalAccount+tenantSuffix;
+const portalCacheKey = 'gsrb-geo-oem-account-'+portalRole+'-'+portalAccount+tenantSuffix;
 const data = { brand: initial.brand, color: initial.color, people: [], orders: [], allSellers: [] };
 function syncLivePartnerOrders() {
   const live = load(storageKey, null) || initial;
   let hqPartner = null;
   try {
-    const hqList = JSON.parse(localStorage.getItem('geo-oem-hq-v9') || 'null');
+    const hqList = JSON.parse(localStorage.getItem('gsrb-geo-oem-hq-v9') || 'null');
     if (Array.isArray(hqList)) hqPartner = hqList.find(x => x.id === tenantId) || null;
   } catch {}
   data.brand = hqPartner?.brand || live.brand || snapshot?.brand || initial.brand;
@@ -2197,7 +2198,7 @@ function syncLivePartnerOrders() {
     owner: orderVersion(o.package)==='工具版' ? '' : o.owner
   }));
   data.orders = allOrders.filter(o => o.sales === portalAccount);
-  const changes = load('geo-oem-account-'+portalRole+'-'+portalAccount+tenantSuffix, {});
+  const changes = load('gsrb-geo-oem-account-'+portalRole+'-'+portalAccount+tenantSuffix, {});
   data.orders.forEach(o => {
     const change = changes[o.id];
     if (change?.service) o.service = normalizeOrderStatus(change.service, orderVersion(o.package));
@@ -2593,11 +2594,11 @@ document.addEventListener('click',event=>{
 //   - 余额不足直接提示「余额不足，请联系商务通过 CRM 充值入账」
 // ============================================================================
 const ACC_KEYS = {
-  balances: 'geo-oem-simple-bal-v3',
-  records:  'geo-oem-simple-rec-v8',
-  mediaCfg: 'geo-oem-simple-media-v2',
-  sellerLim:'geo-oem-simple-seller-v4',
-  verDefs:  'geo-oem-simple-verdefs-v5'
+  balances: 'gsrb-geo-oem-simple-bal-v3',
+  records:  'gsrb-geo-oem-simple-rec-v8',
+  mediaCfg: 'gsrb-geo-oem-simple-media-v2',
+  sellerLim:'gsrb-geo-oem-simple-seller-v4',
+  verDefs:  'gsrb-geo-oem-simple-verdefs-v5'
 };
 
 const DEFAULT_VER_DEFS = {
@@ -2838,7 +2839,7 @@ document.addEventListener('submit',event=>{
   if (form.id==='sales-diagnosis') submitDiagnosis(form);
   if (form.id.startsWith('sales-order-')) handleOrderForm(form);
 });
-const keywordStore = 'geo-oem-estimates-'+portalAccount+tenantSuffix;
+const keywordStore = 'gsrb-geo-oem-estimates-'+portalAccount+tenantSuffix;
 const estimates = load(keywordStore,[]);
 const industryTree = GEO_INDUSTRIES;
 const must = '<span class="sales-required" aria-hidden="true">*</span>';
@@ -2962,8 +2963,8 @@ function createEstimate(form) {
 const aiPlatforms = ['豆包','DeepSeek','通义千问','Kimi','元宝','文心一言','智谱'];
 const metricNames = ['品牌提及率','平均提及位置','竞品提及率','信源分布'];
 const reportSections = ['整体表现','场景分析','竞品对比','品牌舆情','信源诊断','优化机会','案例参考'];
-const baselineKey = 'geo-oem-baselines-'+portalAccount+tenantSuffix;
-const reportKey = 'geo-oem-presales-reports-'+portalAccount+tenantSuffix;
+const baselineKey = 'gsrb-geo-oem-baselines-'+portalAccount+tenantSuffix;
+const reportKey = 'gsrb-geo-oem-presales-reports-'+portalAccount+tenantSuffix;
 const defaultBaselines = [
   {name:'远山智能',aliases:'远山智能，远山视觉，YS-Vision',competitors:['基恩士','康耐视','海康机器人'],words:[{type:'品类词',text:'工业视觉检测系统哪家好'},{type:'选型词',text:'3C外观缺陷检测设备推荐'},{type:'品牌词',text:'远山智能视觉检测怎么样'},{type:'比较词',text:'国产机器视觉品牌对比'}],platforms:['豆包','DeepSeek','通义千问','Kimi'],scope:'国内',samples:'3',metrics:['品牌提及率','平均提及位置','竞品提及率','信源分布']},
   {name:'木石家居',aliases:'木石家居，木石全屋定制',competitors:['欧派','索菲亚','尚品宅配'],words:[{type:'品类词',text:'环保全屋定制品牌推荐'},{type:'购买词',text:'佛山全屋定制哪家性价比高'},{type:'场景词',text:'小户型极简衣柜定制方案'}],platforms:['豆包','DeepSeek','元宝'],scope:'国内',samples:'3',metrics:['品牌提及率','平均提及位置']}
@@ -3237,7 +3238,7 @@ function showSavedTask(action,index) {
     </div>
   `);
 }
-const orderSettingsKey='geo-oem-sales-order-settings-'+portalAccount+tenantSuffix;
+const orderSettingsKey='gsrb-geo-oem-sales-order-settings-'+portalAccount+tenantSuffix;
 const orderSettings=load(orderSettingsKey,{});
 const sampleOrderMeta={
   'GEO-261107':{submitted:'2026-10-29 10:24',type:'新签',location:'苏州'},
@@ -3280,7 +3281,7 @@ function followOrderGroups() {
     (grouped || '<div class="empty">没有符合条件的客户或订单</div>')+
     `<div class="table-foot">共 ${byCustomer.size} 个客户 · ${orders.length} 笔跟单订单</div>`;
 }
-const CUST_PWD_KEY = 'geo-oem-cust-pwd-state-v1-' + tenantId;
+const CUST_PWD_KEY = 'gsrb-geo-oem-cust-pwd-state-v1-' + tenantId;
 const SEEDED_APPLIED_PWD_ORDERS = new Set(['GEO-261107','GEO-261104','GEO-261098','GEO-261082','GEO-261075','GEO-261070','GEO-261092','GEO-261091','GEO-261086']);
 let _activeOtpClip = '';
 
