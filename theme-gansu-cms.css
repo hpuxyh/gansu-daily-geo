@@ -1,11 +1,12 @@
 /* ==========================================================================
-   甘肃日报 × 360 · 溯源可行GEO · CMS 内嵌工作区天青冰蓝渐白主题
+   甘肃日报 × 360 · 溯源可行GEO · CMS 内嵌工作区青瓷雾蓝柔和主题
+   消除荧光青蓝、刺眼亮紫与生硬深色，与主系统视觉浑然一体
    ========================================================================== */
 
 :root {
-  --brand: #1B86B8 !important;
-  --brand-cyan: #5AB7DE !important;
-  --oem-workspace-accent: #1B86B8 !important;
+  --brand: #4A89A8 !important;
+  --brand-cyan: #7BB9D7 !important;
+  --oem-workspace-accent: #4A89A8 !important;
 }
 
 html,
@@ -13,13 +14,14 @@ body {
   background-color: #F4F4F4 !important;
   background-image: linear-gradient(
     180deg,
-    #B6DCF0 0%,
-    #D6EAF4 22%,
-    #ECF3F7 48%,
-    #F3F4F6 76%,
+    #B8DEF0 0%,
+    #D6EBF4 20%,
+    #ECF3F7 46%,
+    #F3F4F6 74%,
     #F4F4F4 100%
   ) !important;
   background-attachment: fixed !important;
+  color: #163B50;
 }
 
 #root,
@@ -28,50 +30,82 @@ body {
   background-color: transparent !important;
 }
 
-/* 覆写 OEM 壳通过 Portal 注入的顶部 Hero 横幅（由深黑蓝改为清雅天青渐变） */
+/* 1. 顶部 Hero 横幅 —— 清雅青瓷天光（低饱和柔润，不刺眼） */
 #oem-workspace-header .hero.compact {
   background:
-    radial-gradient(ellipse at 86% 20%, rgba(255, 255, 255, 0.42), transparent 54%),
-    radial-gradient(ellipse at 18% 95%, rgba(17, 106, 149, 0.28), transparent 55%),
-    linear-gradient(118deg, #16719C 0%, #3CA5D3 54%, #8CCBE7 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.5) !important;
-  box-shadow: 0 12px 28px -10px rgba(27, 134, 184, 0.34), inset 0 1px rgba(255, 255, 255, 0.38) !important;
+    radial-gradient(ellipse at 88% 18%, rgba(255, 255, 255, 0.44), transparent 54%),
+    radial-gradient(ellipse at 14% 96%, rgba(57, 114, 143, 0.2), transparent 55%),
+    linear-gradient(118deg, #4D89A8 0%, #71AECB 52%, #98CFE9 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 10px 26px -12px rgba(57, 114, 143, 0.26), inset 0 1px rgba(255, 255, 255, 0.42) !important;
 }
 #oem-workspace-header .hero.compact::before {
-  opacity: 0.48 !important;
+  opacity: 0.36 !important;
 }
 #oem-workspace-header .hero-copy .eyebrow,
 #oem-workspace-header .hero-copy span {
-  background: rgba(255, 255, 255, 0.22) !important;
-  border-color: rgba(255, 255, 255, 0.42) !important;
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
   color: #ffffff !important;
 }
 #oem-workspace-header .hero-copy h1,
 #oem-workspace-header .hero-copy p {
   color: #ffffff !important;
-  text-shadow: 0 1px 10px rgba(14, 52, 75, 0.16);
+  text-shadow: 0 1px 8px rgba(22, 59, 80, 0.14);
 }
 #oem-workspace-header .oem-workspace-banner {
-  background: rgba(232, 246, 253, 0.88) !important;
-  border-bottom-color: rgba(140, 203, 231, 0.65) !important;
-  color: #0E344B !important;
+  background: rgba(236, 246, 251, 0.9) !important;
+  border-bottom-color: rgba(164, 209, 230, 0.55) !important;
+  color: #163B50 !important;
 }
 
-/* 统一 CMS 内主要紫/蓝 CTA 按钮为天青渐变 */
+/* 2. 全面收服 CMS 里的荧光青蓝 (linear-gradient 60deg) 与亮紫 (#7453f8) 实心按钮，不误伤纯文字链接 */
 button[title="查看诊断报告"],
-button[class*="8377e9"],
+button[class*="bg-[#7453f8]"],
+button[class*="bg-[linear-gradient(60deg"],
+button[style*="linear-gradient(60deg"],
+button[style*="rgb(25, 251, 237)"],
+button[style*="rgb(0, 136, 255)"],
 button[class*="from-purple"],
 button[class*="bg-purple"],
 button[class*="bg-violet"],
 button[class*="bg-indigo"],
-button[class*="from-indigo"],
-a[class*="from-purple"],
-[class*="bg-[#7C3AED]"],
-[class*="bg-[#6366F1]"],
-[class*="from-[#7C3AED]"],
-[class*="from-[#6366F1]"] {
-  background: linear-gradient(135deg, #43AEDB 0%, #1B86B8 100%) !important;
-  border-color: #1B86B8 !important;
+a[class*="from-purple"] {
+  background: linear-gradient(135deg, #6EAAC7 0%, #4A89A8 100%) !important;
+  border-color: rgba(57, 114, 143, 0.35) !important;
   color: #ffffff !important;
-  box-shadow: 0 6px 16px -6px rgba(27, 134, 184, 0.42) !important;
+  box-shadow: 0 4px 12px -4px rgba(57, 114, 143, 0.34) !important;
+}
+/* 保持「预览 / 导出 / 复制链接」纯文字链接为雅致青蓝 */
+[class*="text-[#0088FF]"],
+[class*="text-brand-cyan"] {
+  color: #39728F !important;
+}
+
+/* 3. 获客旅程看板（07 工具版）：柔和调和 01 紫块 / 02 宝蓝数字 / 03 暖橙块为莫兰迪青瓷三色 */
+[class*="#f0ebff"],
+[class*="bg-[#f6f3ff]"],
+[class*="bg-[#f5f3ff]"] {
+  background: linear-gradient(110deg, #EAF4F9, #E3F0F7) !important;
+}
+[class*="text-[#6c31ed]"],
+[class*="text-[#7c3aed]"],
+[class*="text-[#6d28d9]"],
+[class*="text-[#5b21b6]"] {
+  color: #39728F !important;
+}
+[class*="text-[#2563eb]"],
+[class*="text-[#1d4ed8]"],
+[class*="text-[#0066ff]"],
+[class*="text-[#1664ff]"] {
+  color: #367290 !important;
+}
+[class*="text-[#ea580c]"],
+[class*="text-[#d97706]"],
+[class*="text-[#f97316]"] {
+  color: #9A723B !important;
+}
+[class*="text-[#10b981]"],
+[class*="text-[#059669]"] {
+  color: #387B72 !important;
 }
